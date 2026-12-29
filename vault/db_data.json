@@ -1,0 +1,109 @@
+{
+  "users": [
+    {
+      "_id": "64d5ea1f92b3a1a6b8c99999",
+      "nic_number": "ADMIN0000000",
+      "full_name": "Chief Administrative Auditor",
+      "password_hash": "8ea73d4985116b6e581ad2270f292a44321ee6c5be463f04264cd24e5208d858",
+      "role": "admin",
+      "department": "Treasury Pension Division",
+      "is_active": true,
+      "created_at": "2026-08-19T06:57:27.590566Z"
+    },
+    {
+      "_id": "ec9d9db9b34b4905b6487a20",
+      "nic_number": "199812345678",
+      "full_name": "S. B. Alwis",
+      "password_hash": "3976e2cea3fb851c505c20dd65684d37dfd8dd91b687434f68c0bdd01cb41257",
+      "role": "officer",
+      "department": "Civil Administration",
+      "is_active": true,
+      "created_at": "2026-08-19T06:57:27.671375Z"
+    },
+    {
+      "_id": "35904ddd5a3a4373a9a064b6",
+      "nic_number": "123456789V",
+      "full_name": "S.B.Kumara",
+      "password_hash": "669ae861d8f94773b5292d98b09c9b588dcbda4a95115ea32e0ce464296239b6",
+      "role": "officer",
+      "department": "Civil Administration",
+      "is_active": true,
+      "created_at": "2026-08-19T07:12:57.232118+00:00"
+    },
+    {
+      "_id": "63e28cbcfcae4a68a70d4584",
+      "nic_number": "1234567890",
+      "full_name": "abc",
+      "password_hash": "669ae861d8f94773b5292d98b09c9b588dcbda4a95115ea32e0ce464296239b6",
+      "role": "officer",
+      "department": "Armed Services",
+      "is_active": true,
+      "created_at": "2026-11-18T10:13:23.036182+00:00"
+    }
+  ],
+  "applications": [
+    {
+      "_id": "ac55d8850cb34af9a2d7e637",
+      "applicant_id": "ec9d9db9b34b4905b6487a20",
+      "submission_status": "Approved",
+      "priority_index": 18.36,
+      "uploaded_documents": [
+        {
+          "doc_id": "d18e21ae48854bab903b2285",
+          "type": "NIC_Copy",
+          "file_name": "nic_copy_199812345678.pdf",
+          "storage_key": "/secure/vault/2026/d18e21ae48854bab903b2285_nic_copy_199812345678.pdf",
+          "verification_status": "Approved",
+          "comments": "Verified structurally against registrar dataset for NIC_Copy"
+        },
+        {
+          "doc_id": "c9745d70befb4c989d766e75",
+          "type": "Birth_Certificate",
+          "file_name": "birth_certificate_199812345678.pdf",
+          "storage_key": "/secure/vault/2026/c9745d70befb4c989d766e75_birth_certificate_199812345678.pdf",
+          "verification_status": "Approved",
+          "comments": "Verified structurally against registrar dataset for Birth_Certificate"
+        },
+        {
+          "doc_id": "1f4d6a706d7d4cad81e64cb2",
+          "type": "W_AND_OP_Declaration",
+          "file_name": "w_and_op_declaration_199812345678.pdf",
+          "storage_key": "/secure/vault/2026/1f4d6a706d7d4cad81e64cb2_w_and_op_declaration_199812345678.pdf",
+          "verification_status": "Approved",
+          "comments": "Verified structurally against registrar dataset for W_AND_OP_Declaration"
+        },
+        {
+          "doc_id": "230ccce44447429db9b7362c",
+          "type": "Bank_Details",
+          "file_name": "bank_details_199812345678.pdf",
+          "storage_key": "/secure/vault/2026/230ccce44447429db9b7362c_bank_details_199812345678.pdf",
+          "verification_status": "Approved",
+          "comments": "Verified structurally against registrar dataset for Bank_Details"
+        }
+      ],
+      "evaluated_by": "64d5ea1f92b3a1a6b8c99999",
+      "created_at": "2026-08-19T06:57:27.696928Z",
+      "updated_at": "2026-11-18T10:24:43.619531+00:00"
+    },
+    {
+      "_id": "6d21adca7bce477e904f5b11",
+      "applicant_id": "35904ddd5a3a4373a9a064b6",
+      "submission_status": "Draft",
+      "priority_index": 1.0,
+      "uploaded_documents": [],
+      "evaluated_by": null,
+      "created_at": "2026-08-19T07:12:57.315229+00:00",
+      "updated_at": "2026-08-19T07:12:57.315229+00:00"
+    },
+    {
+      "_id": "6ec3292f27984e8aa483a615",
+      "applicant_id": "63e28cbcfcae4a68a70d4584",
+      "submission_status": "Draft",
+      "priority_index": 1.0,
+      "uploaded_documents": [],
+      "evaluated_by": null,
+      "created_at": "2026-11-18T10:13:23.472786+00:00",
+      "updated_at": "2026-11-18T10:13:23.472786+00:00"
+    }
+  ]
+}

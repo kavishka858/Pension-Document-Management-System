@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applicant Dashboard | Sri Lanka PDMS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">Government <span>PDMS</span> | Applicant Portal</div>
+    <div class="nav-user">
+      <span class="user-badge" id="officerName">Loading account...</span>
+      <button class="btn btn-outline" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alertContainer" aria-live="polite"></div>
+    <section class="portal-header">
+      <div class="officer-info">
+        <h1 id="officerNameHeader">Pension application</h1>
+        <div class="officer-meta">
+          <span id="officerNic">NIC: ---</span>
+          <span id="officerDept">Department: ---</span>
+        </div>
+      </div>
+      <button class="btn btn-success" id="submitAppBtn" type="button" hidden>Submit for verification</button>
+    </section>
+
+    <section class="tracker-card">
+      <div class="tracker-title">
+        <h2>Personal and service details</h2>
+        <span id="profileSaveStatus" class="page-description"></span>
+      </div>
+      <form id="profileForm" class="profile-form">
+        <div class="form-group">
+          <label for="serviceId">Government Service ID</label>
+          <input id="serviceId" name="service_id" class="form-control" maxlength="80" required>
+        </div>
+        <div class="form-group">
+          <label for="department">Department</label>
+          <input id="department" name="department" class="form-control" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label for="retirementDate">Retirement date</label>
+          <input id="retirementDate" name="retirement_date" class="form-control" type="date" required>
+        </div>
+        <button class="btn btn-outline-dark" type="submit" id="saveProfileBtn">Save details</button>
+      </form>
+    </section>
+
+    <section class="tracker-card" aria-labelledby="trackerHeading">
+      <div class="tracker-title">
+        <h2 id="trackerHeading">Application status</h2>
+        <div>Status: <span id="appStatusBadge" class="badge badge-draft">Draft</span></div>
+      </div>
+      <div class="tracker-steps">
+        <div class="step-item active" id="step1"><div class="step-circle">1</div><div class="step-label">Draft</div></div>
+        <div class="step-item" id="step2"><div class="step-circle">2</div><div class="step-label">Submitted</div></div>
+        <div class="step-item" id="step3"><div class="step-circle">3</div><div class="step-label">Under review</div></div>
+        <div class="step-item" id="step4"><div class="step-circle">4</div><div class="step-label">Resubmission required</div></div>
+        <div class="step-item" id="step5"><div class="step-circle">5</div><div class="step-label">Verified</div></div>
+      </div>
+      <div class="progress-label">
+        <span>Required documents</span>
+        <span id="progressText">0 / 4 uploaded</span>
+      </div>
+      <div class="progress-bar-container"><div class="progress-bar-fill" id="progressBarFill"></div></div>
+    </section>
+
+    <section aria-labelledby="documentsHeading">
+      <div class="matrix-section-title">
+        <h2 id="documentsHeading">Supporting documents</h2>
+        <span>PDF or photos (JPEG/PNG); up to 5 MB each</span>
+      </div>
+      <div class="matrix-grid" id="matrixGrid"></div>
+    </section>
+
+    <section class="tracker-card" id="legacyDocumentsSection" hidden>
+      <div class="tracker-title"><h2>Historical documents</h2></div>
+      <p class="page-description">Files carried forward from the previous PDMS checklist are available for reference.</p>
+      <div id="legacyDocuments" class="legacy-document-list"></div>
+    </section>
+
+    <section class="tracker-card" aria-labelledby="notificationsHeading">
+      <div class="tracker-title"><h2 id="notificationsHeading">Application updates</h2></div>
+      <ul id="notificationList" class="notification-list" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <div class="preview-modal-backdrop" id="previewModal" hidden>
+    <section class="preview-modal-content" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+      <header class="preview-modal-header">
+        <h2 id="previewModalTitle">Document preview</h2>
+        <button class="btn btn-outline" id="closePreviewBtn" type="button">Close</button>
+      </header>
+      <div class="preview-modal-body">
+        <iframe id="previewIframe" class="preview-iframe" title="Authorized document preview"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "pdms-frontend",
+  "private": true,
+  "scripts": {
+    "dev": "\"..\\venv\\Scripts\\python.exe\" ..\\run.py"
+  }
+}

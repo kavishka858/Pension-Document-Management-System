@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifier Workspace | Sri Lanka PDMS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css?v=20261203">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">Government <span>PDMS</span> | Verification</div>
+    <div class="nav-user">
+      <span class="user-badge" id="adminName">Verifier</span>
+      <button class="btn btn-outline" id="logoutBtn" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div id="adminAlertContainer" aria-live="polite"></div>
+    <section class="page-intro">
+      <div>
+        <p class="page-eyebrow">Pension Document Management System</p>
+        <h1>Verification workspace</h1>
+        <p class="page-description">Inspect submitted records and capture document-level decisions.</p>
+      </div>
+      <span class="workspace-label">Verifier access</span>
+    </section>
+
+    <section class="stats-banner" aria-label="Verification queue summary">
+      <article class="stat-card">
+        <div><div class="stat-label">In verification queue</div><div class="stat-number" id="statPending">0</div></div>
+        <span class="stat-icon" aria-hidden="true">📋</span>
+      </article>
+      <article class="stat-card">
+        <div><div class="stat-label">Under review</div><div class="stat-number" id="statReview">0</div></div>
+        <span class="stat-icon" aria-hidden="true">🔎</span>
+      </article>
+      <article class="stat-card">
+        <div><div class="stat-label">Applications loaded</div><div class="stat-number" id="statTotal">0</div></div>
+        <span class="stat-icon" aria-hidden="true">🗂️</span>
+      </article>
+    </section>
+
+    <section class="admin-layout" aria-label="Application review">
+      <aside class="queue-panel">
+        <div class="queue-header">
+          <h2>Submitted applications</h2>
+          <label class="sr-only" for="queueSearch">Search by applicant name, NIC or service ID</label>
+          <input type="search" id="queueSearch" class="search-input" placeholder="Search name, NIC or service ID">
+          <div class="queue-filters" aria-label="Filter by status">
+            <button type="button" class="filter-btn active" data-filter="All">All</button>
+            <button type="button" class="filter-btn" data-filter="Submitted">Submitted</button>
+            <button type="button" class="filter-btn" data-filter="Under Review">Under review</button>
+          </div>
+        </div>
+        <ul class="queue-list" id="queueList"></ul>
+      </aside>
+
+      <section class="workspace-panel">
+        <header class="workspace-header">
+          <div>
+            <h2 id="workspaceTitle" class="workspace-title">Select an application</h2>
+            <p id="workspaceDescription" class="workspace-description">Select an item from the queue to inspect its documents.</p>
+          </div>
+          <div>Status: <span id="appStatusTag" class="badge badge-pending">Waiting</span></div>
+        </header>
+
+        <div class="application-details" id="applicationDetails"></div>
+        <div class="doc-selector" id="docSelector" aria-label="Application documents"></div>
+        <div class="canvas-container" id="canvasContainer">
+          <p class="canvas-placeholder">Authorized document preview will appear here.</p>
+        </div>
+
+        <form class="evaluation-card" id="evaluationCard" hidden>
+          <h3 class="eval-title" id="evalDocTitle">Document decision</h3>
+          <fieldset class="eval-form-group">
+            <legend>Verification decision</legend>
+            <div class="status-options">
+              <label class="status-radio status-approved">
+                <input type="radio" name="decision" value="approved"> Approve document
+              </label>
+              <label class="status-radio status-rejected">
+                <input type="radio" name="decision" value="rejected"> Request resubmission
+              </label>
+            </div>
+          </fieldset>
+          <div class="eval-form-group">
+            <label for="feedbackComment">Verifier remarks <span>(required when requesting resubmission)</span></label>
+            <textarea id="feedbackComment" class="feedback-textarea" maxlength="2000" rows="4" placeholder="Explain any corrections the applicant needs to make."></textarea>
+            <p id="mandatoryWarning" class="mandatory-warning" role="alert" hidden>Add clear remarks before rejecting this document.</p>
+          </div>
+          <button class="btn btn-primary" id="submitEvalBtn" type="submit">Save decision</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

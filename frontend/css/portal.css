@@ -1,0 +1,360 @@
+/* Officer Applicant Portal Styles */
+.portal-header {
+  background: var(--surface-color);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.officer-info h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+.officer-meta {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Lifecycle Tracker */
+.tracker-card {
+  background: var(--surface-color);
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+}
+
+.tracker-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.tracker-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 1rem 0;
+}
+
+.tracker-steps::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  right: 5%;
+  height: 4px;
+  background: var(--border-color);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.step-item {
+  position: relative;
+  z-index: 2;
+  background: var(--surface-color);
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.step-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: 3px solid #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-item.active .step-circle {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.step-item.completed .step-circle {
+  background: var(--success-color);
+  color: #ffffff;
+}
+
+.step-item.rejected .step-circle {
+  background: var(--danger-color);
+  color: #ffffff;
+}
+
+.step-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.step-item.active .step-label {
+  color: var(--primary-color);
+}
+
+/* Document Matrix */
+.matrix-section-title {
+  font-size: 1.25rem;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.doc-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.doc-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.doc-type-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--primary-color);
+}
+
+.doc-file-info {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  background: var(--surface-card);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.upload-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--primary-color);
+  background: #eff6ff;
+}
+
+.upload-dropzone input[type="file"] {
+  display: none;
+}
+
+.dropzone-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.security-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--success-color);
+  margin-top: 0.5rem;
+}
+
+.rejection-comment-box {
+  background-color: #fef2f2;
+  border-left: 3px solid var(--danger-color);
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  color: #991b1b;
+  margin-top: 0.75rem;
+  border-radius: 4px;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+
+.profile-form .form-group {
+  margin-bottom: 0;
+}
+
+.profile-form .form-control {
+  min-height: 42px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.progress-bar-container {
+  height: 12px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  border-radius: 20px;
+  background: #e2e8f0;
+}
+
+.progress-bar-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #16a34a);
+  transition: width 0.3s ease;
+}
+
+.notification-list {
+  display: grid;
+  gap: 0.65rem;
+  list-style: none;
+}
+
+.notification-item {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--primary-color);
+  border-radius: 5px;
+  background: var(--surface-card);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.legacy-document-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.legacy-document {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.preview-modal-backdrop[hidden] {
+  display: none;
+}
+
+.preview-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.preview-modal-content {
+  display: flex;
+  width: min(100%, 1000px);
+  height: min(85vh, 800px);
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.preview-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.preview-modal-header h2 {
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.preview-modal-body {
+  flex: 1;
+  min-height: 0;
+  background: #0f172a;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 700px) {
+  .profile-form {
+    grid-template-columns: 1fr;
+  }
+
+  .tracker-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .step-item {
+    padding: 0 0.15rem;
+    text-align: center;
+  }
+
+  .step-label {
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+
+  .officer-meta {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+}

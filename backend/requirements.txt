@@ -1,0 +1,8 @@
+Flask>=3.0,<4.0
+Flask-Cors>=4.0,<6.0
+Flask-JWT-Extended>=4.6,<5.0
+pymongo>=4.7,<5.0
+python-dotenv>=1.0,<2.0
+python-magic>=0.4.27,<1.0; platform_system != "Windows"
+python-magic-bin>=0.4.14; platform_system == "Windows"
+gunicorn>=22.0,<24.0; platform_system != "Windows"

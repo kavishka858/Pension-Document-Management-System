@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Administration | Sri Lanka PDMS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">Government <span>PDMS</span> | System Administration</div>
+    <div class="nav-user"><span class="user-badge" id="administratorName"></span><button class="btn btn-outline" id="logoutBtn">Sign out</button></div>
+  </header>
+  <main class="container admin-container">
+    <div id="systemAlert" aria-live="polite"></div>
+    <section class="page-intro">
+      <div><p class="page-eyebrow">Pension Document Management System</p><h1>Accounts and audit</h1><p class="page-description">Provision staff accounts and review the append-only audit trail.</p></div>
+      <span class="workspace-label">Administrator access</span>
+    </section>
+    <section class="workspace-panel system-admin-section">
+      <h2>Create a staff account</h2>
+      <form id="createUserForm" class="profile-form">
+        <div class="form-group"><label for="newNic">NIC / staff identifier</label><input id="newNic" class="form-control" required maxlength="24"></div>
+        <div class="form-group"><label for="newName">Full name</label><input id="newName" class="form-control" required maxlength="150"></div>
+        <div class="form-group"><label for="newDepartment">Department</label><input id="newDepartment" class="form-control" required maxlength="120"></div>
+        <div class="form-group"><label for="newRole">Role</label><select id="newRole" class="form-control"><option value="applicant">Applicant</option><option value="verifier">Verifier</option><option value="supervisor">Supervisor</option></select></div>
+        <div class="form-group"><label for="newPassword">Temporary password (12+ characters)</label><input id="newPassword" type="password" class="form-control" required minlength="12" maxlength="256"></div>
+        <button class="btn btn-primary" type="submit" id="createUserButton">Create account</button>
+      </form>
+    </section>
+    <section class="queue-panel system-admin-section">
+      <div class="queue-header"><h2>Staff accounts</h2></div>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Name</th><th>NIC</th><th>Department</th><th>Role</th><th>Active</th><th>Actions</th></tr></thead><tbody id="userRows"></tbody></table></div>
+    </section>
+    <section class="queue-panel system-admin-section">
+      <div class="queue-header audit-header"><div><h2>Audit log</h2><p class="workspace-description">Events are read-only through this application.</p></div><button class="btn btn-outline-dark" type="button" id="refreshAudit">Refresh</button></div>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Time</th><th>Actor</th><th>Role</th><th>Action</th><th>Target</th><th>Remarks</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+    </section>
+  </main>
+  <script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/system-admin.js"></script>
+</body>
+</html>
