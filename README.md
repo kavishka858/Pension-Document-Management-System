@@ -13,8 +13,10 @@ To deploy on Render:
 1. Create a MongoDB database and copy its connection URI.
 2. Import `render.yaml` as a Render Blueprint, or create a Python Web Service from this repository.
 3. Set `MONGODB_URI` to the MongoDB connection URI.
-4. Render can generate `SECRET_KEY` and `JWT_SECRET_KEY`; keep both values private.
-5. Deploy using `gunicorn app:app`.
+4. Set `BOOTSTRAP_ADMIN_NIC` and `BOOTSTRAP_ADMIN_PASSWORD` to create the initial administrator.
+5. Render can generate `SECRET_KEY` and `JWT_SECRET_KEY`; keep both values private.
+6. Deploy using `gunicorn app:app`.
+7. Open the Render service URL, not the old Netlify URL.
 
 ## Architecture
 

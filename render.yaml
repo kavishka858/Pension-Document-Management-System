@@ -10,7 +10,17 @@ services:
         value: production
       - key: MONGODB_URI
         sync: false
+      - key: MONGO_DB_NAME
+        value: sri_lanka_pdms
       - key: SECRET_KEY
         generateValue: true
       - key: JWT_SECRET_KEY
         generateValue: true
+      - key: BOOTSTRAP_ADMIN_NIC
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_ADMIN_NAME
+        value: PDMS System Administrator
+      - key: BOOTSTRAP_ADMIN_DEPARTMENT
+        value: Pension Department
