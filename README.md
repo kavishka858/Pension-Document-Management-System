@@ -4,6 +4,18 @@ PDMS is a role-based pension application and document verification platform. App
 
 The application does not calculate pension entitlements, process payments, or connect to live government services.
 
+## Production deployment
+
+This application is a Flask backend that also serves the frontend and therefore needs a Python web host. Netlify is suitable only for static-only deployments.
+
+To deploy on Render:
+
+1. Create a MongoDB database and copy its connection URI.
+2. Import `render.yaml` as a Render Blueprint, or create a Python Web Service from this repository.
+3. Set `MONGODB_URI` to the MongoDB connection URI.
+4. Render can generate `SECRET_KEY` and `JWT_SECRET_KEY`; keep both values private.
+5. Deploy using `gunicorn app:app`.
+
 ## Architecture
 
 - **Backend:** Python 3.11+, Flask application factory, API Blueprints, Flask-JWT-Extended, Flask-CORS and PyMongo.
