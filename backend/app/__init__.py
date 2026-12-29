@@ -26,12 +26,13 @@ def create_app(config_overrides=None):
         jwt_secret = app.config.get("JWT_SECRET_KEY", "")
         app_secret = app.config.get("SECRET_KEY", "")
         if (
-            not jwt_secret
-            or jwt_secret == Config.SECRET_KEY
+            not os.getenv("JWT_SECRET_KEY")
+            or not os.getenv("SECRET_KEY")
+            or not jwt_secret
             or len(jwt_secret) < 32
             or not app_secret
-            or app_secret == Config.SECRET_KEY
             or len(app_secret) < 32
+            or jwt_secret == app_secret
         ):
             raise RuntimeError("Set distinct, unique SECRET_KEY and JWT_SECRET_KEY values of at least 32 characters.")
 
